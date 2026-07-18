@@ -1,0 +1,48 @@
+[package]
+name = "mdx-tui-mdict"
+version = "0.1.4"
+edition = "2024"
+authors = ["Initsnow <inksnow2233@gmail.com>"]
+description = "Fork of mdict-rs with the unreleased lookup_at_ordinal API used by mdx-tui"
+license = "AGPL-3.0-only"
+readme = "README.md"
+documentation = "https://docs.rs/mdx-tui-mdict"
+homepage = "https://github.com/your-github/mdx-tui-mdict"
+repository = "https://github.com/your-github/mdx-tui-mdict"
+keywords = ["mdict", "mdx", "mdd", "dictionary", "parser"]
+categories = ["parser-implementations", "encoding"]
+rust-version = "1.85"
+include = [
+    "/src/**",
+    "/examples/**",
+    "/tests/**",
+    "/Cargo.toml",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE",
+    "/COMMERCIAL-LICENSING.md",
+    "/CONTRIBUTING.md",
+    "/CLA.md",
+]
+
+[lib]
+name = "mdict_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mdx-tui-mdict"
+path = "src/main.rs"
+
+[features]
+default = []
+lzo = ["dep:lzokay"]
+
+[dependencies]
+encoding_rs = "0.8"
+miniz_oxide = "0.8"
+
+[dependencies.lzokay]
+version = "2.0.1"
+optional = true
+default-features = false
+features = ["decompress", "std"]
